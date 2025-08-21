@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano de Estudos Full Stack Python</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .progress-overview {
+            padding: 30px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .progress-bar {
+            background: #e9ecef;
+            border-radius: 25px;
+            height: 30px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #28a745, #20c997);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #3498db;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .phase {
+            margin-bottom: 40px;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .phase.completed {
+            border-color: #28a745;
+            background: #f8fff9;
+        }
+        
+        .phase-header {
+            background: #f8f9fa;
+            padding: 20px;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .phase.completed .phase-header {
+            background: #d4edda;
+        }
+        
+        .phase-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .phase-duration {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        .phase-content {
+            padding: 20px;
+            display: none;
+        }
+        
+        .phase.active .phase-content {
+            display: block;
+        }
+        
+        .week {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .week-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .topic {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            transition: all 0.2s ease;
+        }
+        
+        .topic:hover {
+            transform: translateX(5px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .topic input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+        
+        .topic label {
+            flex: 1;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        
+        .topic.completed {
+            background: #d4edda;
+            text-decoration: line-through;
+            opacity: 0.8;
+        }
+        
+        .resources {
+            margin-top: 15px;
+            padding: 10px;
+            background: #e3f2fd;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .resources strong {
+            color: #1976d2;
+        }
+        
+        .project-highlight {
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 10px;
+            color: #333;
+        }
+        
+        .project-highlight h4 {
+            margin-bottom: 5px;
+            color: #c2185b;
+        }
+        
+        .toggle-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Plano Full Stack Python</h1>
+            <p>1 hora/dia • Iniciante → Desenvolvedora Full Stack</p>
+        </div>
+        
+        <div class="progress-overview">
+            <h2>Seu Progresso</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill">0%</div>
+            </div>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="completedTopics">0</div>
+                    <div>Tópicos Concluídos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalTopics">87</div>
+                    <div>Total de Tópicos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="estimatedTime">8-10</div>
+                    <div>Meses Estimados</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="currentPhase">1</div>
+                    <div>Fase Atual</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <!-- FASE 1: Fundamentos -->
+            <div class="phase active" id="phase1">
+                <div class="phase-header" onclick="togglePhase('phase1')">
+                    <div>
+                        <div class="phase-title">📚 Fase 1: Fundamentos de Python</div>
+                        <div class="phase-duration">4-6 semanas • Base sólida</div>
+                    </div>
+                    <button class="toggle-btn">Ver Detalhes</button>
+                </div>
+                <div class="phase-content">
+                    <div class="week">
+                        <div class="week-title">Semana 1-2: Python Básico</div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic1" onchange="updateProgress()">
+                            <label for="topic1">Instalação Python + IDE (VS Code/PyCharm)</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic2" onchange="updateProgress()">
+                            <label for="topic2">Variáveis, tipos de dados e operadores</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic3" onchange="updateProgress()">
+                            <label for="topic3">Estruturas condicionais (if, elif, else)</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic4" onchange="updateProgress()">
+                            <label for="topic4">Loops (for, while)</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic5" onchange="updateProgress()">
+                            <label for="topic5">Listas, tuplas e dicionários</label>
+                        </div>
+                        <div class="resources">
+                            <strong>Recursos:</strong> Python.org tutorial, Curso em Vídeo (Gustavo Guanabara), exercícios no HackerRank
+                        </div>
+                    </div>
+                    
+                    <div class="week">
+                        <div class="week-title">Semana 3-4: Python Intermediário</div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic6" onchange="updateProgress()">
+                            <label for="topic6">Funções e parâmetros</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic7" onchange="updateProgress()">
+                            <label for="topic7">Tratamento de exceções (try/except)</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic8" onchange="updateProgress()">
+                            <label for="topic8">Módulos e pacotes</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic9" onchange="updateProgress()">
+                            <label for="topic9">Trabalhando com arquivos</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic10" onchange="updateProgress()">
+                            <label for="topic10">List comprehensions</label>
+                        </div>
+                        <div class="project-highlight">
+                            <h4>🎯 Projeto: Calculadora com Interface</h4>
+                            <p>Crie uma calculadora que salva histórico em arquivo</p>
+                        </div>
+                    </div>
+                    
+                    <div class="week">
+                        <div class="week-title">Semana 5-6: POO e Git</div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic11" onchange="updateProgress()">
+                            <label for="topic11">Classes e objetos</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic12" onchange="updateProgress()">
+                            <label for="topic12">Herança e polimorfismo</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic13" onchange="updateProgress()">
+                            <label for="topic13">Git: init, add, commit, push</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic14" onchange="updateProgress()">
+                            <label for="topic14">GitHub: repositórios e README</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic15" onchange="updateProgress()">
+                            <label for="topic15">Debugging e boas práticas</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FASE 2: Web Development -->
+            <div class="phase" id="phase2">
+                <div class="phase-header" onclick="togglePhase('phase2')">
+                    <div>
+                        <div class="phase-title">🌐 Fase 2: Desenvolvimento Web</div>
+                        <div class="phase-duration">6-8 semanas • HTML, CSS, JavaScript</div>
+                    </div>
+                    <button class="toggle-btn">Ver Detalhes</button>
+                </div>
+                <div class="phase-content">
+                    <div class="week">
+                        <div class="week-title">Semana 7-8: HTML & CSS</div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic16" onchange="updateProgress()">
+                            <label for="topic16">HTML semântico e estrutura</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic17" onchange="updateProgress()">
+                            <label for="topic17">CSS: seletores, propriedades, box model</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic18" onchange="updateProgress()">
+                            <label for="topic18">Flexbox e CSS Grid</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic19" onchange="updateProgress()">
+                            <label for="topic19">Design responsivo e media queries</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic20" onchange="updateProgress()">
+                            <label for="topic20">CSS animations e transitions</label>
+                        </div>
+                    </div>
+                    
+                    <div class="week">
+                        <div class="week-title">Semana 9-10: JavaScript Essencial</div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic21" onchange="updateProgress()">
+                            <label for="topic21">Sintaxe JavaScript e DOM</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic22" onchange="updateProgress()">
+                            <label for="topic22">Eventos e manipulação de elementos</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic23" onchange="updateProgress()">
+                            <label for="topic23">Arrays, objetos e métodos</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic24" onchange="updateProgress()">
+                            <label for="topic24">Fetch API e requisições</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic25" onchange="updateProgress()">
+                            <label for="topic25">localStorage e sessionStorage</label>
+                        </div>
+                        <div class="project-highlight">
+                            <h4>🎯 Projeto: To-Do List Interativa</h4>
+                            <p>Lista de tarefas com localStorage e animações CSS</p>
+                        </div>
+                    </div>
+                    
+                    <div class="week">
+                        <div class="week-title">Semana 11-12: Ferramentas Frontend</div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic26" onchange="updateProgress()">
+                            <label for="topic26">Bootstrap ou Tailwind CSS</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic27" onchange="updateProgress()">
+                            <label for="topic27">Sass/SCSS básico</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic28" onchange="updateProgress()">
+                            <label for="topic28">NPM e gerenciamento de pacotes</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic29" onchange="updateProgress()">
+                            <label for="topic29">Webpack ou Vite (conceitos básicos)</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic30" onchange="updateProgress()">
+                            <label for="topic30">Deploy com Netlify ou Vercel</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FASE 3: Backend Python -->
+            <div class="phase" id="phase3">
+                <div class="phase-header" onclick="togglePhase('phase3')">
+                    <div>
+                        <div class="phase-title">⚙️ Fase 3: Backend com Python</div>
+                        <div class="phase-duration">8-10 semanas • Flask, Django, APIs</div>
+                    </div>
+                    <button class="toggle-btn">Ver Detalhes</button>
+                </div>
+                <div class="phase-content">
+                    <div class="week">
+                        <div class="week-title">Semana 13-15: Flask Fundamentos</div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic31" onchange="updateProgress()">
+                            <label for="topic31">Instalação Flask e primeira aplicação</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic32" onchange="updateProgress()">
+                            <label for="topic32">Rotas, métodos HTTP e templates</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic33" onchange="updateProgress()">
+                            <label for="topic33">Jinja2 template engine</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic34" onchange="updateProgress()">
+                            <label for="topic34">Formulários e validação</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic35" onchange="updateProgress()">
+                            <label for="topic35">Sessions e cookies</label>
+                        </div>
+                        <div class="project-highlight">
+                            <h4>🎯 Projeto: Blog Pessoal</h4>
+                            <p>Blog com CRUD de posts usando Flask</p>
+                        </div>
+                    </div>
+                    
+                    <div class="week">
+                        <div class="week-title">Semana 16-18: Banco de Dados</div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic36" onchange="updateProgress()">
+                            <label for="topic36">SQL básico: SELECT, INSERT, UPDATE, DELETE</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic37" onchange="updateProgress()">
+                            <label for="topic37">SQLite e PostgreSQL</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic38" onchange="updateProgress()">
+                            <label for="topic38">SQLAlchemy ORM</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic39" onchange="updateProgress()">
+                            <label for="topic39">Migrations e relacionamentos</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic40" onchange="updateProgress()">
+                            <label for="topic40">Flask-SQLAlchemy integration</label>
+                        </div>
+                    </div>
+                    
+                    <div class="week">
+                        <div class="week-title">Semana 19-20: APIs REST</div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic41" onchange="updateProgress()">
+                            <label for="topic41">Conceitos REST e HTTP status codes</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic42" onchange="updateProgress()">
+                            <label for="topic42">Flask-RESTful ou FastAPI</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic43" onchange="updateProgress()">
+                            <label for="topic43">Serialização JSON</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic44" onchange="updateProgress()">
+                            <label for="topic44">Autenticação JWT</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic45" onchange="updateProgress()">
+                            <label for="topic45">Documentação com Swagger</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FASE 4: Django & Advanced -->
+            <div class="phase" id="phase4">
+                <div class="phase-header" onclick="togglePhase('phase4')">
+                    <div>
+                        <div class="phase-title">🎯 Fase 4: Django & Conceitos Avançados</div>
+                        <div class="phase-duration">6-8 semanas • Framework completo</div>
+                    </div>
+                    <button class="toggle-btn">Ver Detalhes</button>
+                </div>
+                <div class="phase-content">
+                    <div class="week">
+                        <div class="week-title">Semana 21-23: Django Basics</div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic46" onchange="updateProgress()">
+                            <label for="topic46">Django project structure e apps</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic47" onchange="updateProgress()">
+                            <label for="topic47">Models, Views e Templates (MVT)</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic48" onchange="updateProgress()">
+                            <label for="topic48">Django ORM e QuerySets</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic49" onchange="updateProgress()">
+                            <label for="topic49">Django Admin Panel</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic50" onchange="updateProgress()">
+                            <label for="topic50">Forms e ModelForms</label>
+                        </div>
+                    </div>
+                    
+                    <div class="week">
+                        <div class="week-title">Semana 24-26: Django Advanced</div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic51" onchange="updateProgress()">
+                            <label for="topic51">Sistema de usuários e autenticação</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic52" onchange="updateProgress()">
+                            <label for="topic52">Middleware e signals</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic53" onchange="updateProgress()">
+                            <label for="topic53">Django REST Framework</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic54" onchange="updateProgress()">
+                            <label for="topic54">File uploads e static files</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic55" onchange="updateProgress()">
+                            <label for="topic55">Cache e otimização</label>
+                        </div>
+                        <div class="project-highlight">
+                            <h4>🎯 Projeto: E-commerce Completo</h4>
+                            <p>Loja online com carrinho, pagamento e admin</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FASE 5: Integração & Deploy -->
+            <div class="phase" id="phase5">
+                <div class="phase-header" onclick="togglePhase('phase5')">
+                    <div>
+                        <div class="phase-title">🚀 Fase 5: Integração e Deploy</div>
+                        <div class="phase-duration">4-6 semanas • Projeto completo</div>
+                    </div>
+                    <button class="toggle-btn">Ver Detalhes</button>
+                </div>
+                <div class="phase-content">
+                    <div class="week">
+                        <div class="week-title">Semana 27-28: Frontend Moderno</div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic56" onchange="updateProgress()">
+                            <label for="topic56">React.js básico (componentes, props, state)</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic57" onchange="updateProgress()">
+                            <label for="topic57">Hooks (useState, useEffect)</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic58" onchange="updateProgress()">
+                            <label for="topic58">Axios para consumir APIs</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic59" onchange="updateProgress()">
+                            <label for="topic59">React Router</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic60" onchange="updateProgress()">
+                            <label for="topic60">Context API ou Redux básico</label>
+                        </div>
+                    </div>
+                    
+                    <div class="week">
+                        <div class="week-title">Semana 29-30: DevOps Essencial</div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic61" onchange="updateProgress()">
+                            <label for="topic61">Docker containers</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic62" onchange="updateProgress()">
+                            <label for="topic62">Docker Compose</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic63" onchange="updateProgress()">
+                            <label for="topic63">Deploy no Heroku/Railway</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic64" onchange="updateProgress()">
+                            <label for="topic64">CI/CD com GitHub Actions</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic65" onchange="updateProgress()">
+                            <label for="topic65">Monitoramento e logs</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FASE 6: Portfolio -->
+            <div class="phase" id="phase6">
+                <div class="phase-header" onclick="togglePhase('phase6')">
+                    <div>
+                        <div class="phase-title">💼 Fase 6: Portfolio e Carreira</div>
+                        <div class="phase-duration">4 semanas • Preparação profissional</div>
+                    </div>
+                    <button class="toggle-btn">Ver Detalhes</button>
+                </div>
+                <div class="phase-content">
+                    <div class="week">
+                        <div class="week-title">Semana 31-32: Projetos Portfolio</div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic66" onchange="updateProgress()">
+                            <label for="topic66">Site pessoal/portfolio responsivo</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic67" onchange="updateProgress()">
+                            <label for="topic67">API completa com documentação</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic68" onchange="updateProgress()">
+                            <label for="topic68">App full stack (React + Django/Flask)</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic69" onchange="updateProgress()">
+                            <label for="topic69">Projeto colaborativo no GitHub</label>
+                        </div>
+                        <div class="topic">
+                            <input type="checkbox" id="topic70" onchange="updateProgress()">
+                            <label for="topic70">Testes unitários e integração</label>
+                        </div>
+                        <div class="project-highlight">
+                            <h4>🎯 Projeto Final: Aplicação Full Stack</h4>
+                            <p>Sistema completo com autenticação, dashboard e API</p>
+                        </div>
